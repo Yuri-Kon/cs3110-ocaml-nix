@@ -1,0 +1,1070 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-06-02 二 17:58 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>简单的解释</title>
+<meta name="author" content="yurikon" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">简单的解释</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgf8e9c8b">1. 针对函数</a></li>
+<li><a href="#org53a1524">2. 类型推导过程</a>
+<ul>
+<li><a href="#orgb492d20">2.1. 最终类型</a></li>
+<li><a href="#org6874ef1">2.2. 逐步推导 <code>aux</code> 的类型</a>
+<ul>
+<li><a href="#org7d52928">2.2.1. 从 <code>n=0</code> 推导 <code>n</code> 的类型</a></li>
+<li><a href="#org9ca36f4">2.2.2. 从 <code>n - 1</code> 再次确定 <code>n : int</code></a></li>
+<li><a href="#org390fba4">2.2.3. 从 <code>acc * n</code> 推导 <code>acc</code> 的类型</a></li>
+<li><a href="#org2ab149f">2.2.4. 从递归调用推导 <code>aux</code> 的参数类型</a></li>
+<li><a href="#org7d17d3f">2.2.5. 从 <code>if</code> 两个分支推导返回值类型</a></li>
+</ul>
+</li>
+<li><a href="#org9b79f8b">2.3. 汇总 <code>aux</code> 的类型推导过程</a></li>
+<li><a href="#orgf913f70">2.4. 推导外层函数 <code>fact_tr</code> 的类型</a></li>
+</ul>
+</li>
+<li><a href="#org4787ff6">3. <code>let .. in</code> 和 lambda 表达式</a>
+<ul>
+<li><a href="#org3a02c57">3.1. 普通函数定义改写成 lambda 表达式</a></li>
+<li><a href="#org6cc6aa0">3.2. 多参数函数实际是嵌套的单参数函数</a></li>
+<li><a href="#org858c40a">3.3. 普通的 <code>let ... in ...</code> 如何理解</a></li>
+<li><a href="#org7ddb1fb">3.4. 代入局部函数</a></li>
+<li><a href="#orgfa9d473">3.5. 将外层函数写成 lambda 表达式</a></li>
+<li><a href="#orgd13348b">3.6. 将内层函数 <code>aux</code> 写成 lambda 表达式</a></li>
+<li><a href="#orgcc98c3c">3.7. 用一个显式的 <code>self</code> 参数理解递归</a></li>
+<li><a href="#orga437b76">3.8. 从固定点角度理解 <code>let rec</code></a></li>
+<li><a href="#org94971a3">3.9. <code>let</code> 的两种常见使用方式</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf8e9c8b" class="outline-2">
+<h2 id="orgf8e9c8b"><span class="section-number-2">1.</span> 针对函数</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+在 <a href="chapter2_basics.ml">第二章练习题</a> 中有这样一个函数:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">fact_tr</span> <span style="color: #83a598;">n</span> =
+  <span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> =
+    <span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc <span style="color: #fb4934;">else</span> aux  <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+  <span style="font-weight: bold;">in</span>
+  aux n 1
+</code></pre>
+</div>
+
+<p>
+可以看出来它是明显的递归阶乘函数，用的是尾递归。但是由于我是初学者，因此需要对一部分进行分析。
+</p>
+
+<p>
+接下来对其中我比较关注的几个部分进行讲解。
+</p>
+</div>
+</div>
+<div id="outline-container-org53a1524" class="outline-2">
+<h2 id="org53a1524"><span class="section-number-2">2.</span> 类型推导过程</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+这里有两个问题:
+</p>
+
+<ol class="org-ol">
+<li>OCaml 如何推导出每个表达式的类型</li>
+<li>函数调用时最终返回式如何一步步产生</li>
+</ol>
+
+
+<p>
+类型推导发生在程序运行之前，返回值计算发生在程序运行时。
+</p>
+</div>
+<div id="outline-container-orgb492d20" class="outline-3">
+<h3 id="orgb492d20"><span class="section-number-3">2.1.</span> 最终类型</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+OCaml 会推导出:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code>var fact_tr : int -&gt; int
+</code></pre>
+</div>
+
+<p>
+内部 <code>aux</code> 的属性是:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code>aux : int -&gt; int -&gt; int
+</code></pre>
+</div>
+
+<p>
+由于 OCaml 中函数默认是柯里化的，所以等价于:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code>int -&gt; <span style="color: #fe8019;">(</span>int -&gt; int<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+含义是： <code>aux</code> 先接受一个 <code>int</code> ，返回一个函数，这个新函数再接受一个 <code>int</code> ，最终返回一个 <code>int</code> 。
+</p>
+</div>
+</div>
+<div id="outline-container-org6874ef1" class="outline-3">
+<h3 id="org6874ef1"><span class="section-number-3">2.2.</span> 逐步推导 <code>aux</code> 的类型</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+我们先只看内部函数:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> =
+  <span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc <span style="color: #fb4934;">else</span> aux <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+刚开始推导时，我们还暂时不知道这里的 <code>n</code> 、 <code>acc</code> 以及返回值是什么类型。所以可以先为它们设置类型变量:
+</p>
+
+<pre class="example" id="orgb81d4d0">
+n : 'a
+acc : 'b
+aux : 'a -&gt; 'b -&gt; 'c
+</pre>
+
+<p>
+然后我们可以根据函数体中的约束逐步确定这些类型。
+</p>
+</div>
+<div id="outline-container-org7d52928" class="outline-4">
+<h4 id="org7d52928"><span class="section-number-4">2.2.1.</span> 从 <code>n=0</code> 推导 <code>n</code> 的类型</h4>
+<div class="outline-text-4" id="text-2-2-1">
+<p>
+条件表达式中出现: <code>n = 0</code> ，其中有整数常量 <code>0</code> ，其类型是 <code>int</code> 。而等号要求左右两边类型一致：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fe8019;">(</span> <span style="color: #b8bb26;">=</span> <span style="color: #fe8019;">)</span> : 'a -&gt; 'a - bool
+</code></pre>
+</div>
+
+<p>
+由于右边是 <code>0 : int</code> ，因此左边 <code>n</code> 的类型也必须是 <code>n : int</code> 。因此原本的类型变量 <code>'a</code> 被统一为 <code>int</code> x 。此外， <code>n = 0</code> 的整体类型是 <code>bool</code> ，也符合 <code>if</code> 对 guard 的约束。
+</p>
+</div>
+</div>
+<div id="outline-container-org9ca36f4" class="outline-4">
+<h4 id="org9ca36f4"><span class="section-number-4">2.2.2.</span> 从 <code>n - 1</code> 再次确定 <code>n : int</code></h4>
+<div class="outline-text-4" id="text-2-2-2">
+<p>
+<code>else</code> 分支中出现 <code>n - 1</code> ，这里减法运算符要求:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fe8019;">(</span> <span style="color: #b8bb26;">-</span> <span style="color: #fe8019;">)</span> : int -&gt; int -&gt; int
+</code></pre>
+</div>
+
+<p>
+因此可以推断:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code>n : int
+1 : int
+n - 1 : int
+</code></pre>
+</div>
+
+<p>
+这与前面前面的推导一致。
+</p>
+</div>
+</div>
+<div id="outline-container-org390fba4" class="outline-4">
+<h4 id="org390fba4"><span class="section-number-4">2.2.3.</span> 从 <code>acc * n</code> 推导 <code>acc</code> 的类型</h4>
+<div class="outline-text-4" id="text-2-2-3">
+<p>
+继续看 <code>else</code> 条件中的 <code>acc</code> ：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code>acc * n
+</code></pre>
+</div>
+
+<p>
+这里乘法运算符同样有约束:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fe8019;">(</span> <span style="color: #b8bb26;">*</span> <span style="color: #fe8019;">)</span> : int -&gt; int -&gt; int
+</code></pre>
+</div>
+
+<p>
+它要求左右两个操作数都是 <code>int</code> 。
+</p>
+
+<p>
+我们已经知道 <code>n</code> 的类型是 <code>int</code> ，并且 <code>acc * n : int</code> ，因此原本的类型变量 <code>'b</code> 被统一为 <code>int</code> 。
+</p>
+
+<p>
+现在得到:
+</p>
+
+<pre class="example" id="org7dcc268">
+n : int
+acc : int
+aux : int -&gt; int -&gt; 'c
+</pre>
+</div>
+</div>
+<div id="outline-container-org2ab149f" class="outline-4">
+<h4 id="org2ab149f"><span class="section-number-4">2.2.4.</span> 从递归调用推导 <code>aux</code> 的参数类型</h4>
+<div class="outline-text-4" id="text-2-2-4">
+<p>
+递归调用是 <code>aux (n - 1) (acc * n)</code> ，因此 <code>aux</code> 必须能接收两个 <code>int</code> 参数。而返回值类型仍然暂记为 <code>'c</code> 。
+</p>
+</div>
+</div>
+<div id="outline-container-org7d17d3f" class="outline-4">
+<h4 id="org7d17d3f"><span class="section-number-4">2.2.5.</span> 从 <code>if</code> 两个分支推导返回值类型</h4>
+<div class="outline-text-4" id="text-2-2-5">
+<p>
+完整的条件表达式是：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+<span style="color: #fb4934;">else</span> aux <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+一个 <code>if</code> 表达式的基本类型规则可以写成:
+</p>
+
+<blockquote>
+<p>
+条件部分（guard）必须是 bool ，then 分支和 else 分支必须拥有相同的类型。整个 if 表达式的类型，就是两个分支共同的类型。
+</p>
+</blockquote>
+
+<p>
+在当前代码中， <code>then acc</code> ，而我们已经知道 <code>acc</code> 的类型是 <code>int</code> ，因此 <code>else</code> 分支的类型也必须是 <code>int</code> 。也就是说， <code>aux (n - 1) (acc * n) : int</code> ，所以 <code>aux</code> 这个函数的返回值类型 <code>'c</code> 被统一为 <code>int</code> 。
+</p>
+
+<p>
+最终我们得到:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code>aux : int -&gt; int -&gt; int
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org9b79f8b" class="outline-3">
+<h3 id="org9b79f8b"><span class="section-number-3">2.3.</span> 汇总 <code>aux</code> 的类型推导过程</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+可以理解为:
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">表达式</th>
+<th scope="col" class="org-left">得到的约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>0</code></td>
+<td class="org-left"><code>0 : int</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>n = 0</code></td>
+<td class="org-left"><code>n : int</code> ，整体结果为 <code>bool</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>n - 1</code></td>
+<td class="org-left"><code>n : int</code> ，整体结果为 <code>int</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>acc * n</code></td>
+<td class="org-left"><code>acc : int</code> ，整体结果为 <code>int</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>then acc</code></td>
+<td class="org-left"><code>then</code> 分支类型为 <code>int</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>else aux ...</code></td>
+<td class="org-left"><code>else</code> 分支也必须为 <code>int</code></td>
+</tr>
+
+<tr>
+<td class="org-left">整个 <code>if</code></td>
+<td class="org-left">类型为 <code>int</code></td>
+</tr>
+
+<tr>
+<td class="org-left"><code>aux</code></td>
+<td class="org-left"><code>int -&gt; int -&gt; int</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+因此，内部函数:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> =
+  <span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+  <span style="color: #fb4934;">else</span> aux <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+得到:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code>aux : int -&gt; int -&gt; int
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf913f70" class="outline-3">
+<h3 id="orgf913f70"><span class="section-number-3">2.4.</span> 推导外层函数 <code>fact_tr</code> 的类型</h3>
+<div class="outline-text-3" id="text-2-4">
+<p>
+再看外层函数:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">fact_tr</span> <span style="color: #83a598;">n</span> =
+  <span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> =
+    ...
+  <span style="font-weight: bold;">in</span>
+  aux n 1
+</code></pre>
+</div>
+
+<p>
+我们已经知道 <code>aux</code> 的类型是 <code>int -&gt; int -&gt; int</code> ，而外层函数主体是 <code>aux n 1</code> ，由于 <code>aux</code> 的第一个参数要求 <code>int</code> ，因此外层函数的参数 <code>n : int</code> 就被确定。又因为 <code>aux n 1 : int</code> ，所以整个 <code>fact_tr</code> 函数的类型是 <code>fact_tr : int -&gt; int</code> 。
+</p>
+
+<p>
+到这里，我们就通过先逐步确定内层函数的类型、再确定外层函数的类型，确定了整个函数的类型。
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org4787ff6" class="outline-2">
+<h2 id="org4787ff6"><span class="section-number-2">3.</span> <code>let .. in</code> 和 lambda 表达式</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+接下来我们来看一下整个函数如何用 lambda 表达式理解。
+</p>
+
+<p>
+我们可以把这个函数分为两层:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">fact_tr</span> <span style="color: #83a598;">n</span> =
+  <span style="color: #928374;">(* </span><span style="color: #928374;">&#22312;&#23616;&#37096;&#23450;&#20041; aux</span><span style="color: #928374;"> *)</span>
+  <span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> = ...
+  <span style="font-weight: bold;">in</span>
+  <span style="color: #928374;">(* </span><span style="color: #928374;">&#20351;&#29992; aux</span><span style="color: #928374;"> *)</span>
+  aux n 1
+</code></pre>
+</div>
+
+<p>
+外层函数 <code>fact_tr</code> 接受一个参数 <code>n</code> ，进入函数体后，程序临时创建内部函数 <code>aux</code> ，随后调用 <code>aux n 1</code> 。
+</p>
+
+<hr />
+</div>
+<div id="outline-container-org3a02c57" class="outline-3">
+<h3 id="org3a02c57"><span class="section-number-3">3.1.</span> 普通函数定义改写成 lambda 表达式</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+在 OCaml 中，下面这两种写法含义相同：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">f</span>  <span style="color: #83a598;">x</span> = expr
+</code></pre>
+</div>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">f</span> = <span style="color: #fb4934;">fun</span> <span style="color: #83a598;">x</span> -&gt; expr
+</code></pre>
+</div>
+
+<p>
+就是匿名函数，也就是 lambda 表达式。如果使用 \( \lambda \) 演算中更抽象的记法，可以写成:
+</p>
+
+<p>
+\[
+\lambda x. expr
+\]
+例如:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">double</span> <span style="color: #83a598;">x</span> = x * 2
+</code></pre>
+</div>
+
+<p>
+等价于：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #83a598;">double</span> =
+  <span style="color: #fb4934;">fun</span> <span style="color: #83a598;">x</span> -&gt; x * 2
+</code></pre>
+</div>
+
+<p>
+写成数学形式就是:
+</p>
+
+<p>
+\[
+double = \lambda x. x*2
+\]
+</p>
+</div>
+</div>
+<div id="outline-container-org6cc6aa0" class="outline-3">
+<h3 id="org6cc6aa0"><span class="section-number-3">3.2.</span> 多参数函数实际是嵌套的单参数函数</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+内部函数原本写成:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> =
+  <span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+  <span style="color: #fb4934;">else</span> aux <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+先忽略 <code>rec</code> ，只观察参数结构。它可以改写成:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #83a598;">aux</span> =
+  <span style="color: #fb4934;">fun</span> <span style="color: #83a598;">n</span> -&gt;
+  <span style="color: #fb4934;">fun</span> <span style="color: #83a598;">acc</span> -&gt;
+  <span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+  <span style="color: #fb4934;">else</span> ...
+</code></pre>
+</div>
+
+<p>
+用 lambda 记法表示:
+</p>
+
+<p>
+\[
+aux = \lambda n. \lambda acc. \texttt{if n = 0 then acc else} ...
+\]
+</p>
+
+<p>
+这就解释了为什么它的类型是 <code>aux : int -&gt; int -&gt; int</code> 。
+</p>
+</div>
+</div>
+<div id="outline-container-org858c40a" class="outline-3">
+<h3 id="org858c40a"><span class="section-number-3">3.3.</span> 普通的 <code>let ... in ...</code> 如何理解</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+先看一个没有递归的简单例子:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #83a598;">x</span> = 3 <span style="font-weight: bold;">in</span>
+    x + 1
+</code></pre>
+</div>
+
+<p>
+它表示：
+</p>
+<ol class="org-ol">
+<li>将 <code>3</code> 绑定到名称 <code>x</code></li>
+<li>在 <code>in</code> 后面的表达式中使用 <code>x</code></li>
+<li>整个表达式最终得到 <code>4</code></li>
+</ol>
+
+<p>
+用 lambda 表达式可以写成:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fe8019;">(</span><span style="color: #fb4934;">fun</span> <span style="color: #83a598;">x</span> -&gt; x + 1<span style="color: #fe8019;">)</span> 3
+</code></pre>
+</div>
+
+<p>
+即:
+</p>
+
+<p>
+\[
+(\lambda x. x+1) 3
+\]
+</p>
+
+<p>
+通过 \(\beta \)-规约，将 <code>x</code> 替换为 <code>3</code> ，得到:
+</p>
+
+<p>
+\[
+(\lambda x. x+1) 3 \rightarrow 3+1 \rightarrow 4
+\]
+</p>
+
+<p>
+所以对于一般形式 <code>let x = value in body</code> ，可以理解为:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fe8019;">(</span><span style="color: #fb4934;">fun</span> <span style="color: #83a598;">x</span> -&gt; body<span style="color: #fe8019;">)</span> value
+</code></pre>
+</div>
+
+<p>
+或写成 lambda 演算的形式:
+</p>
+
+<p>
+\[
+(\lambda x. body)value
+\]
+</p>
+
+<p>
+这里， <code>let ... in ...</code> 本质上引入了一个局部绑定。
+</p>
+</div>
+</div>
+<div id="outline-container-org7ddb1fb" class="outline-3">
+<h3 id="org7ddb1fb"><span class="section-number-3">3.4.</span> 代入局部函数</h3>
+<div class="outline-text-3" id="text-3-4">
+<p>
+例如:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">add_one</span> <span style="color: #83a598;">x</span> = x + 1 <span style="font-weight: bold;">in</span>
+    add_one 5
+</code></pre>
+</div>
+
+<p>
+可以先把函数定义写成匿名函数:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #83a598;">add_one</span> =
+  <span style="color: #fb4934;">fun</span> <span style="color: #83a598;">x</span> -&gt; x + 1
+<span style="font-weight: bold;">in</span>
+add_one 5
+</code></pre>
+</div>
+
+<p>
+再将 <code>let ... in ...</code> 改写成函数应用：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fe8019;">(</span><span style="color: #fb4934;">fun</span> <span style="color: #83a598;">add_one</span> -&gt; add_one 5<span style="color: #fe8019;">)(</span><span style="color: #fb4934;">fun</span> <span style="color: #83a598;">x</span> -&gt; x + 1<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+用 lambda 记法表示:
+</p>
+
+<p>
+\[
+(\lambda \texttt{add_one}. \texttt{add_one}  5)(\lambda x. x+1)
+\]
+</p>
+
+<p>
+逐步递归:
+</p>
+
+<p>
+\[
+(\lambda \texttt{add_one}. \texttt{add_one} 5)(\lambda x. x + 1) \\
+\rightarrow (\lambda x. x+1) 5 \\
+\rightarrow 5 + 1\\
+\rightarrow 6
+\]
+</p>
+
+<p>
+这就是局部函数绑定的基本思想。
+</p>
+</div>
+</div>
+<div id="outline-container-orgfa9d473" class="outline-3">
+<h3 id="orgfa9d473"><span class="section-number-3">3.5.</span> 将外层函数写成 lambda 表达式</h3>
+<div class="outline-text-3" id="text-3-5">
+<p>
+可以先将外层函数改写成匿名函数：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #83a598;">fact_tr</span> =
+  <span style="color: #fb4934;">fun</span> <span style="color: #83a598;">n</span> -&gt;
+  <span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> =
+    <span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+    <span style="color: #fb4934;">else</span> aux <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)(</span>acc * n<span style="color: #fe8019;">)</span>
+  <span style="font-weight: bold;">in</span>
+  aux n 1
+</code></pre>
+</div>
+
+
+<p>
+这里可以看出， <code>fact_tr</code> 本身是一个函数，每当调用 <code>fact_tr 5</code> ，就相当于把 5 传给 <code>fun n -&gt; ...</code>
+</p>
+
+<p>
+于是，可以近似展开为:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> =
+  <span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+  <span style="color: #fb4934;">else</span> aux <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+<span style="font-weight: bold;">in</span>
+aux 5 1
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd13348b" class="outline-3">
+<h3 id="orgd13348b"><span class="section-number-3">3.6.</span> 将内层函数 <code>aux</code> 写成 lambda 表达式</h3>
+<div class="outline-text-3" id="text-3-6">
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #83a598;">aux</span> =
+  <span style="color: #fb4934;">fun</span> <span style="color: #83a598;">n</span> -&gt;
+  <span style="color: #fb4934;">fun</span> <span style="color: #83a598;">acc</span> -&gt;
+  <span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+  <span style="color: #fb4934;">else</span> aux <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+用 lambda 演算风格表示：
+</p>
+
+<p>
+\[
+aux = \lambda n. \lambda acc. \texttt{if n = 0 then acc else aux (n - 1) (acc * n)}
+\]
+</p>
+
+<p>
+这里的函数体中再次出现了 <code>aux</code> ，这就是递归调用。
+</p>
+</div>
+</div>
+<div id="outline-container-orgcc98c3c" class="outline-3">
+<h3 id="orgcc98c3c"><span class="section-number-3">3.7.</span> 用一个显式的 <code>self</code> 参数理解递归</h3>
+<div class="outline-text-3" id="text-3-7">
+<p>
+理解递归的一种方法，是先让函数显式接受“自己”
+</p>
+
+<p>
+先写一个递归函数生成器:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fb4934;">fun</span> <span style="color: #83a598;">self</span> -&gt;
+<span style="color: #fb4934;">fun</span> <span style="color: #83a598;">n</span> -&gt;
+<span style="color: #fb4934;">fun</span> <span style="color: #83a598;">acc</span> -&gt;
+<span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+<span style="color: #fb4934;">else</span> self self <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+这里 <code>self</code> 代表递归函数自身。调用时，将函数自身再次传给自己： <code>self self</code> 。这里看起来有点绕，但是解释了递归的核心：一个递归函数在运行时需要能再次找到自身。
+</p>
+</div>
+</div>
+<div id="outline-container-orga437b76" class="outline-3">
+<h3 id="orga437b76"><span class="section-number-3">3.8.</span> 从固定点角度理解 <code>let rec</code></h3>
+<div class="outline-text-3" id="text-3-8">
+<p>
+可以再抽象一步：
+</p>
+
+<p>
+先定义一个函数生成器：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="color: #fb4934;">fun</span> <span style="color: #83a598;">self</span> -&gt;
+<span style="color: #fb4934;">fun</span> <span style="color: #83a598;">n</span> -&gt;
+<span style="color: #fb4934;">fun</span> <span style="color: #83a598;">acc</span> -&gt;
+<span style="color: #fb4934;">if</span> n = 0 <span style="color: #fb4934;">then</span> acc
+<span style="color: #fb4934;">else</span> self <span style="color: #fe8019;">(</span>n - 1<span style="color: #fe8019;">)</span> <span style="color: #fe8019;">(</span>acc * n<span style="color: #fe8019;">)</span>
+</code></pre>
+</div>
+
+<p>
+记作：
+</p>
+
+<p>
+\[
+F = \lambda self. \lambda n. \lambda acc \texttt{if n = 0 then acc else self (n - 1) (acc * n)}
+\]
+</p>
+
+<p>
+这个 <code>F</code> 自身不递归。它接受一个函数 <code>self</code> ，然后返回一个可以执行一轮阶乘逻辑的函数。
+</p>
+
+<p>
+我们希望找到一个函数， <code>aux</code> ，满足：
+</p>
+
+<p>
+\[
+aux = F(aux)
+\]
+</p>
+
+<p>
+这样的 <code>aux</code> 称为 <code>F</code> 的固定点。
+</p>
+</div>
+</div>
+<div id="outline-container-org94971a3" class="outline-3">
+<h3 id="org94971a3"><span class="section-number-3">3.9.</span> <code>let</code> 的两种常见使用方式</h3>
+<div class="outline-text-3" id="text-3-9">
+<p>
+OCaml 中经常见到两类 <code>let</code> 。第一类是在顶层定义名称：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">fact_tr</span> <span style="color: #83a598;">n</span> = ...
+</code></pre>
+</div>
+
+<p>
+它会将 <code>fact_tr</code> 绑定到当前模块或交互环境中。后面可以继续使用这个名字。
+</p>
+
+<p>
+第二类是在表达式内部定义局部名称：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #83a598;">x</span> = 3 <span style="font-weight: bold;">in</span>
+    x + 1
+</code></pre>
+</div>
+
+<p>
+这里必须有 <code>in</code> ，因此程序需要说明：局部绑定 <code>x</code> 的作用范围延伸到哪里。
+</p>
+
+<p>
+我们的这个函数同时包含两种形式：
+</p>
+
+<div class="org-src-container">
+<pre class="src src-ocaml"><code><span style="font-weight: bold;">let</span> <span style="color: #b8bb26;">fact_tr</span> <span style="color: #83a598;">n</span> =  <span style="color: #928374;">(* </span><span style="color: #928374;">&#39030;&#23618;&#32465;&#23450;</span><span style="color: #928374;"> *)</span>
+  <span style="font-weight: bold;">let</span> <span style="font-weight: bold;">rec</span> <span style="color: #b8bb26;">aux</span> <span style="color: #83a598;">n</span> <span style="color: #83a598;">acc</span> =  <span style="color: #928374;">(* </span><span style="color: #928374;">&#23616;&#37096;&#36882;&#24402;&#32465;&#23450;</span><span style="color: #928374;"> *)</span>
+    ...
+  <span style="font-weight: bold;">in</span>
+  aux n 1
+</code></pre>
+</div>
+
+<p>
+<code>aux</code> 只存在于 <code>fact_tr</code> 的函数体内部。离开这个范围后，外部无法直接调用它。
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: yurikon</p>
+<p class="date">Created: 2026-06-02 二 17:58</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

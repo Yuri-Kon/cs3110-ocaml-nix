@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -e
+if [[ ! -d "/home/yurikon/Learning/projects/cs3110-ocaml-nix" ]]; then
+  echo "Cannot find source directory; Did you move it?"
+  echo "(Looking for "/home/yurikon/Learning/projects/cs3110-ocaml-nix")"
+  echo 'Cannot force reload with this script - use "direnv reload" manually and then try again'
+  exit 1
+fi
+
+# rebuild the cache forcefully
+_nix_direnv_force_reload=1 direnv exec "/home/yurikon/Learning/projects/cs3110-ocaml-nix" true
+
+# Update the mtime for .envrc.
+# This will cause direnv to reload again - but without re-building.
+touch "/home/yurikon/Learning/projects/cs3110-ocaml-nix/.envrc"
+
+# Also update the timestamp of whatever profile_rc we have.
+# This makes sure that we know we are up to date.
+touch -r "/home/yurikon/Learning/projects/cs3110-ocaml-nix/.envrc" "/home/yurikon/Learning/projects/cs3110-ocaml-nix/.direnv"/*.rc
